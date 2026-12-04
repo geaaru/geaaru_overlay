@@ -1,0 +1,26 @@
+diff -rua package/index.js package.new/index.js
+--- a/index.js	2025-06-13 02:43:00.000000000 +0200
++++ b/index.js	2026-12-04 11:13:42.139587814 +0100
+@@ -5,7 +5,10 @@
+ const Counter = require('passthrough-counter');
+ const humanize = require('humanize-number');
+ const bytes = require('bytes');
+-const chalk = require('chalk');
++
++const chalk = new Proxy({}, {
++  get: (_, color) => (str) => util.styleText ? util.styleText(color, String(str)) : String(str)
++});
+ 
+ // color map.
+ const colorCodes = {
+diff -rua package/package.json package.new/package.json
+--- a/package.json	2025-06-13 02:44:50.000000000 +0200
++++ b/package.json	2026-12-04 11:13:50.841577137 +0100
+@@ -34,7 +34,6 @@
+   "license": "MIT",
+   "dependencies": {
+     "bytes": "^3.1.0",
+-    "chalk": "^4.1.2",
+     "humanize-number": "^0.0.2",
+     "on-finished": "^2.4.1",
+     "passthrough-counter": "^1.0.0"
